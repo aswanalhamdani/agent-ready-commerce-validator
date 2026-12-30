@@ -1,5 +1,7 @@
 # Agent-Ready Commerce Validator
 
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+
 Would you let a shopping assistant order a $4,114 turbo? This local JavaScript demo checks the buyer's request against catalog, stock, offer and checkout data. It explains why an order should stop, which question to ask, or whether all seven checks passed.
 
 ![Dashboard with the wrong engine and missing deposit](dashboard.png)
@@ -55,4 +57,4 @@ The $4,114 base price and $500 refundable core charge use a [remanufactured 6.7L
 
 ## License
 
-[MIT License](LICENSE) · Copyright (c) 2026 Aswan Alhamdani
+Original code and documentation are covered by the [Aswan Alhamdani Visible Attribution License 1.0](LICENSE). Keep the linked credit visible in modified and hosted versions. Versions through 1.1.0 retain their [MIT terms](LICENSE-MIT-previous.txt).
