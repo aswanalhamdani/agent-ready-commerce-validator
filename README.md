@@ -1,6 +1,6 @@
 # Agent-Ready Commerce Validator
 
-Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
 Would you let a shopping assistant order a $4,114 turbo? This local JavaScript demo checks the buyer's request against catalog, stock, offer and checkout data. It explains why an order should stop, which question to ask, or whether all seven checks passed.
 
