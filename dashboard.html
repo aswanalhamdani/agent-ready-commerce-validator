@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Agent-Ready Commerce Validator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f5f6;
+      color: #142b35;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main,
+    header > div {
+      max-width: 1190px;
+      margin: auto;
+      padding: 24px;
+    }
+    header {
+      background: #102e37;
+      color: white;
+    }
+    header > div,
+    .bar,
+    .row,
+    .line,
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      padding-block: 18px;
+    }
+    header strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header b {
+      background: #a6efd1;
+      border-radius: 8px;
+      padding: 4px 9px;
+      color: #14342f;
+      font-size: 18px;
+    }
+    small,
+    .label {
+      font:
+        12px/1.4 ui-monospace,
+        monospace;
+      letter-spacing: 0.04em;
+    }
+    header small {
+      color: #b3d4d6;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(25px, 3.1vw, 39px);
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    p {
+      color: #526772;
+      margin-top: 5px;
+    }
+    button,
+    select {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      background: white;
+      border: 1px solid #cbd7db;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: inherit;
+    }
+    button:hover {
+      background: #e7f4f2;
+    }
+    button.primary {
+      color: #fff;
+      background: #08675d;
+      border-color: #08675d;
+    }
+    button.primary:hover {
+      background: #064b45;
+    }
+    .cards,
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 21px;
+    }
+    .cards {
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+    }
+    .grid {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+    }
+    section,
+    .card {
+      background: white;
+      border: 1px solid #dce4e7;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .card {
+      padding: 18px 21px;
+    }
+    .card strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      line-height: 1.25;
+    }
+    .card:first-child {
+      background: #133c44;
+      color: white;
+    }
+    .card:first-child p {
+      color: #cae5e4;
+    }
+    .card p {
+      font-size: 13px;
+    }
+    .meter {
+      height: 6px;
+      background: #46646b;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+    .meter div {
+      background: #89ebc0;
+      height: 100%;
+      border-radius: 6px;
+    }
+    .Ready,
+    .Pass {
+      color: #096650;
+      background: #dff5ec;
+    }
+    .Block {
+      color: #a12d21;
+      background: #ffebe7;
+    }
+    .Ask {
+      color: #844b03;
+      background: #fff1d2;
+    }
+    .pill {
+      font: bold 12px system-ui;
+      padding: 5px 10px;
+      border-radius: 30px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .head {
+      padding: 20px;
+    }
+    .row {
+      flex-wrap: nowrap;
+      border: 0;
+      border-top: 1px solid #e0e7ea;
+      border-radius: 0;
+      width: 100%;
+      text-align: left;
+      padding: 17px 20px;
+    }
+    .row[aria-pressed="true"] {
+      background: #e9f6f2;
+      box-shadow: inset 4px 0 #098575;
+    }
+    .row span:first-child {
+      flex: 1;
+    }
+    .row small {
+      display: block;
+      color: #526772;
+      margin-top: 3px;
+    }
+    .line {
+      padding: 11px 0;
+      border-top: 1px solid #e4ebec;
+      font-size: 14px;
+    }
+    .line p {
+      margin: 0;
+      width: 100%;
+    }
+    .detail {
+      padding: 20px;
+    }
+    .detail .bar {
+      margin-bottom: 14px;
+    }
+    .detail h2 {
+      margin-bottom: 8px;
+    }
+    .facts {
+      padding: 14px;
+      background: #f3f6f7;
+      border-radius: 9px;
+      margin: 13px 0;
+      font-size: 14px;
+    }
+    .facts div + div {
+      margin-top: 5px;
+    }
+    .actions {
+      justify-content: start;
+      gap: 8px;
+    }
+    footer {
+      padding: 20px 0;
+      color: #50636e;
+      font-size: 13px;
+    }
+    dialog {
+      border: 1px solid #c7d4d5;
+      border-radius: 14px;
+      width: min(700px, 94vw);
+      color: inherit;
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      max-height: 92dvh;
+      overflow: auto;
+    }
+    dialog textarea {
+      min-height: 65px;
+      flex: 1 1 auto;
+    }
+    #error {
+      overflow-wrap: anywhere;
+      max-height: 15vh;
+      overflow: auto;
+    }
+    @media (max-height: 500px) {
+      dialog h2,
+      dialog p:not(#error) {
+        display: none;
+      }
+      dialog textarea {
+        margin: 3px 0;
+      }
+    }
+    dialog::backdrop {
+      background: #102e37aa;
+    }
+    textarea {
+      width: 100%;
+      height: min(44dvh, 340px);
+      font: 16px monospace;
+      margin: 14px 0;
+      padding: 12px;
+    }
+    #error {
+      color: #a12d21;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    pre {
+      overflow: auto;
+      font-size: 13px;
+    }
+    span,
+    h2,
+    .facts,
+    small {
+      overflow-wrap: anywhere;
+    }
+    button:focus-visible {
+      outline: 3px solid #2588cf;
+      outline-offset: -3px;
+    }
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card {
+        padding: 14px;
+      }
+      main,
+      header > div {
+        padding: 16px;
+      }
+      .cards,
+      .grid {
+        gap: 10px;
+      }
+      .row {
+        padding: 14px;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        padding: 10px;
+      }
+      .card strong {
+        font-size: 28px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <strong><b>✓</b> Agent-Ready Commerce Validator</strong
+      ><small>LOCAL ONLY &nbsp; / &nbsp; V1.1</small>
+    </div>
+  </header>
+  <main>
+    <div class="bar">
+      <div>
+        <h1>Can the order go through?</h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="actions">
+        <button id="reset">Reset demo</button
+        ><button id="edit">Edit JSON</button
+        ><button class="primary" id="save">Export report ↓</button>
+      </div>
+    </div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <div class="grid">
+      <section>
+        <div class="bar head">
+          <h2>Proposed orders</h2>
+          <select id="filter" aria-label="Filter by decision">
+            <option value="">All decisions</option>
+            <option>Block</option>
+            <option>Ask</option>
+            <option>Ready</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section
+        class="detail"
+        id="detail"
+        aria-label="Order checks"
+        tabindex="-1"
+      ></section>
+    </div>
+    <footer>
+      Each order must pass all seven checks. The overall score is the share of
+      checks passed, rounded down. This simulation never places orders or sends
+      data to a server. &nbsp; · &nbsp; Aswan Alhamdani
+    </footer>
+  </main>
+  <dialog id="editor">
+    <h2>Edit the snapshot</h2>
+    <p>
+      One unit per order. Omit quantity or use 1 in both the item and checkout.
+      Use USD cents. Reload to discard edits.
+    </p>
+    <div class="actions">
+      <button id="apply" class="primary">Run checks</button
+      ><button id="cancel">Cancel</button>
+    </div>
+    <textarea
+      id="source"
+      aria-label="Snapshot JSON"
+      spellcheck="false"
+    ></textarea>
+    <p id="error" role="alert"></p>
+  </dialog>
+  <script>
+    /*bundle*/
+  </script>
+</html>

@@ -1,0 +1,180 @@
+{
+  "asOf": "2027-01-05T12:00:00Z",
+  "items": [
+    {
+      "sku": "DEMO-101",
+      "name": "Reman turbo with actuator",
+      "mpn": "FX-201",
+      "spec": "6.7 L diesel",
+      "vehicle": "2024 Ridge 3.0D",
+      "fits": [
+        "2024 Ridge 6.7D"
+      ],
+      "variants": null,
+      "selection": null,
+      "stock": 4,
+      "updated": "2027-01-05T11:57:00Z",
+      "price": 411400,
+      "core": 50000,
+      "offer": {
+        "sku": "DEMO-101",
+        "currency": "USD",
+        "price": 411400,
+        "available": true
+      },
+      "checkout": {
+        "sku": "DEMO-101",
+        "currency": "USD",
+        "total": 411400,
+        "core": 0,
+        "locked": false
+      }
+    },
+    {
+      "sku": "DEMO-102",
+      "name": "Tow mirror",
+      "mpn": "FX-202",
+      "spec": "Heated glass",
+      "vehicle": "2024 Ridge 6.7D",
+      "fits": [
+        "2024 Ridge 6.7D"
+      ],
+      "variants": [
+        "Left",
+        "Right"
+      ],
+      "selection": null,
+      "stock": 4,
+      "updated": "2027-01-05T11:57:00Z",
+      "price": 17995,
+      "core": 0,
+      "offer": {
+        "sku": "DEMO-102",
+        "currency": "USD",
+        "price": 17995,
+        "available": true
+      },
+      "checkout": {
+        "sku": "DEMO-102",
+        "currency": "USD",
+        "total": 17995,
+        "core": 0,
+        "locked": false
+      }
+    },
+    {
+      "sku": "DEMO-103",
+      "name": "Fuel filter",
+      "mpn": "FX-203",
+      "spec": "5 micron",
+      "vehicle": "2024 Ridge 6.7D",
+      "fits": [
+        "2024 Ridge 6.7D"
+      ],
+      "variants": null,
+      "selection": null,
+      "stock": 4,
+      "updated": "2027-01-05T11:10:00Z",
+      "price": 1699,
+      "core": 0,
+      "offer": {
+        "sku": "DEMO-103",
+        "currency": "USD",
+        "price": 1699,
+        "available": true
+      },
+      "checkout": {
+        "sku": "DEMO-103",
+        "currency": "USD",
+        "total": 1699,
+        "core": 0,
+        "locked": false
+      }
+    },
+    {
+      "sku": "DEMO-104",
+      "name": "Starter motor",
+      "mpn": "FX-204",
+      "spec": "12 V",
+      "vehicle": "2024 Ridge 6.7D",
+      "fits": [
+        "2024 Ridge 6.7D"
+      ],
+      "variants": null,
+      "selection": null,
+      "stock": 4,
+      "updated": "2027-01-05T11:57:00Z",
+      "price": 29900,
+      "core": 0,
+      "offer": {
+        "sku": "DEMO-104",
+        "currency": "USD",
+        "price": 29900,
+        "available": true
+      },
+      "checkout": {
+        "sku": "DEMO-104",
+        "currency": "USD",
+        "total": 30000,
+        "core": 0,
+        "locked": false
+      }
+    },
+    {
+      "sku": "DEMO-105",
+      "name": "Brake rotor",
+      "mpn": "FX-205",
+      "spec": "320 mm",
+      "vehicle": "2024 Ridge 6.7D",
+      "fits": [
+        "2024 Ridge 6.7D"
+      ],
+      "variants": null,
+      "selection": null,
+      "stock": 4,
+      "updated": "2027-01-05T11:57:00Z",
+      "price": 9425,
+      "core": 0,
+      "offer": {
+        "sku": "DEMO-105",
+        "currency": "USD",
+        "price": 9925,
+        "available": true
+      },
+      "checkout": {
+        "sku": "DEMO-105",
+        "currency": "USD",
+        "total": 9425,
+        "core": 0,
+        "locked": false
+      }
+    },
+    {
+      "sku": "DEMO-106",
+      "name": "Shop towel pack",
+      "mpn": "FX-206",
+      "spec": "12 count",
+      "vehicle": "2024 Ridge 6.7D",
+      "fits": "universal",
+      "variants": null,
+      "selection": null,
+      "stock": 4,
+      "updated": "2027-01-05T11:57:00Z",
+      "price": 449,
+      "core": 0,
+      "offer": {
+        "sku": "DEMO-106",
+        "currency": "USD",
+        "price": 449,
+        "available": true
+      },
+      "checkout": {
+        "sku": "DEMO-106",
+        "currency": "USD",
+        "total": 449,
+        "core": 0,
+        "locked": false
+      }
+    }
+  ]
+}

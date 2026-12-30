@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Agent-Ready Commerce Validator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f5f6;
+      color: #142b35;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main,
+    header > div {
+      max-width: 1190px;
+      margin: auto;
+      padding: 24px;
+    }
+    header {
+      background: #102e37;
+      color: white;
+    }
+    header > div,
+    .bar,
+    .row,
+    .line,
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      padding-block: 18px;
+    }
+    header strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header b {
+      background: #a6efd1;
+      border-radius: 8px;
+      padding: 4px 9px;
+      color: #14342f;
+      font-size: 18px;
+    }
+    small,
+    .label {
+      font:
+        12px/1.4 ui-monospace,
+        monospace;
+      letter-spacing: 0.04em;
+    }
+    header small {
+      color: #b3d4d6;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(25px, 3.1vw, 39px);
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    p {
+      color: #526772;
+      margin-top: 5px;
+    }
+    button,
+    select {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      background: white;
+      border: 1px solid #cbd7db;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: inherit;
+    }
+    button:hover {
+      background: #e7f4f2;
+    }
+    button.primary {
+      color: #fff;
+      background: #08675d;
+      border-color: #08675d;
+    }
+    button.primary:hover {
+      background: #064b45;
+    }
+    .cards,
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 21px;
+    }
+    .cards {
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+    }
+    .grid {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+    }
+    section,
+    .card {
+      background: white;
+      border: 1px solid #dce4e7;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .card {
+      padding: 18px 21px;
+    }
+    .card strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      line-height: 1.25;
+    }
+    .card:first-child {
+      background: #133c44;
+      color: white;
+    }
+    .card:first-child p {
+      color: #cae5e4;
+    }
+    .card p {
+      font-size: 13px;
+    }
+    .meter {
+      height: 6px;
+      background: #46646b;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+    .meter div {
+      background: #89ebc0;
+      height: 100%;
+      border-radius: 6px;
+    }
+    .Ready,
+    .Pass {
+      color: #096650;
+      background: #dff5ec;
+    }
+    .Block {
+      color: #a12d21;
+      background: #ffebe7;
+    }
+    .Ask {
+      color: #844b03;
+      background: #fff1d2;
+    }
+    .pill {
+      font: bold 12px system-ui;
+      padding: 5px 10px;
+      border-radius: 30px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .head {
+      padding: 20px;
+    }
+    .row {
+      flex-wrap: nowrap;
+      border: 0;
+      border-top: 1px solid #e0e7ea;
+      border-radius: 0;
+      width: 100%;
+      text-align: left;
+      padding: 17px 20px;
+    }
+    .row[aria-pressed="true"] {
+      background: #e9f6f2;
+      box-shadow: inset 4px 0 #098575;
+    }
+    .row span:first-child {
+      flex: 1;
+    }
+    .row small {
+      display: block;
+      color: #526772;
+      margin-top: 3px;
+    }
+    .line {
+      padding: 11px 0;
+      border-top: 1px solid #e4ebec;
+      font-size: 14px;
+    }
+    .line p {
+      margin: 0;
+      width: 100%;
+    }
+    .detail {
+      padding: 20px;
+    }
+    .detail .bar {
+      margin-bottom: 14px;
+    }
+    .detail h2 {
+      margin-bottom: 8px;
+    }
+    .facts {
+      padding: 14px;
+      background: #f3f6f7;
+      border-radius: 9px;
+      margin: 13px 0;
+      font-size: 14px;
+    }
+    .facts div + div {
+      margin-top: 5px;
+    }
+    .actions {
+      justify-content: start;
+      gap: 8px;
+    }
+    footer {
+      padding: 20px 0;
+      color: #50636e;
+      font-size: 13px;
+    }
+    dialog {
+      border: 1px solid #c7d4d5;
+      border-radius: 14px;
+      width: min(700px, 94vw);
+      color: inherit;
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      max-height: 92dvh;
+      overflow: auto;
+    }
+    dialog textarea {
+      min-height: 65px;
+      flex: 1 1 auto;
+    }
+    #error {
+      overflow-wrap: anywhere;
+      max-height: 15vh;
+      overflow: auto;
+    }
+    @media (max-height: 500px) {
+      dialog h2,
+      dialog p:not(#error) {
+        display: none;
+      }
+      dialog textarea {
+        margin: 3px 0;
+      }
+    }
+    dialog::backdrop {
+      background: #102e37aa;
+    }
+    textarea {
+      width: 100%;
+      height: min(44dvh, 340px);
+      font: 16px monospace;
+      margin: 14px 0;
+      padding: 12px;
+    }
+    #error {
+      color: #a12d21;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    pre {
+      overflow: auto;
+      font-size: 13px;
+    }
+    span,
+    h2,
+    .facts,
+    small {
+      overflow-wrap: anywhere;
+    }
+    button:focus-visible {
+      outline: 3px solid #2588cf;
+      outline-offset: -3px;
+    }
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card {
+        padding: 14px;
+      }
+      main,
+      header > div {
+        padding: 16px;
+      }
+      .cards,
+      .grid {
+        gap: 10px;
+      }
+      .row {
+        padding: 14px;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        padding: 10px;
+      }
+      .card strong {
+        font-size: 28px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <strong><b>✓</b> Agent-Ready Commerce Validator</strong
+      ><small>LOCAL ONLY &nbsp; / &nbsp; V1.1</small>
+    </div>
+  </header>
+  <main>
+    <div class="bar">
+      <div>
+        <h1>Can the order go through?</h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="actions">
+        <button id="reset">Reset demo</button
+        ><button id="edit">Edit JSON</button
+        ><button class="primary" id="save">Export report ↓</button>
+      </div>
+    </div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <div class="grid">
+      <section>
+        <div class="bar head">
+          <h2>Proposed orders</h2>
+          <select id="filter" aria-label="Filter by decision">
+            <option value="">All decisions</option>
+            <option>Block</option>
+            <option>Ask</option>
+            <option>Ready</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section
+        class="detail"
+        id="detail"
+        aria-label="Order checks"
+        tabindex="-1"
+      ></section>
+    </div>
+    <footer>
+      Each order must pass all seven checks. The overall score is the share of
+      checks passed, rounded down. This simulation never places orders or sends
+      data to a server. &nbsp; · &nbsp; Aswan Alhamdani
+    </footer>
+  </main>
+  <dialog id="editor">
+    <h2>Edit the snapshot</h2>
+    <p>
+      One unit per order. Omit quantity or use 1 in both the item and checkout.
+      Use USD cents. Reload to discard edits.
+    </p>
+    <div class="actions">
+      <button id="apply" class="primary">Run checks</button
+      ><button id="cancel">Cancel</button>
+    </div>
+    <textarea
+      id="source"
+      aria-label="Snapshot JSON"
+      spellcheck="false"
+    ></textarea>
+    <p id="error" role="alert"></p>
+  </dialog>
+  <script>
+    // Validate one proposed purchase per item against a frozen catalog snapshot.
+const filled = (v) => typeof v === "string" && v.trim().length > 0;
+const cents = (v) => Number.isSafeInteger(v) && v >= 0;
+const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const oneUnit = (record) =>
+  !Object.hasOwn(record, "quantity") || record.quantity === 1;
+const list = (a) => Array.isArray(a) && a.length > 0 && a.every(filled);
+const instant = (x) =>
+  filled(x) &&
+  /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x) &&
+  Number.isFinite(Date.parse(x)) &&
+  new Date(x).toISOString().replace(".000", "") === x;
+function validate(input) {
+  if (
+    !object(input) ||
+    !instant(input.asOf) ||
+    !Array.isArray(input.items) ||
+    !input.items.length ||
+    input.items.length > 1000 ||
+    !input.items.every(object)
+  )
+    throw new Error(
+      "Expected a UTC asOf (YYYY-MM-DDTHH:mm:ssZ) and 1–1000 item objects.",
+    );
+  const counts = new Map();
+  for (const { sku } of input.items)
+    if (filled(sku)) counts.set(sku.trim(), (counts.get(sku.trim()) || 0) + 1);
+  const items = input.items.map((p, i) => {
+    const checks = [];
+    function check(area, issue, ask = false) {
+      checks.push({
+        area,
+        status: issue ? (ask ? "Ask" : "Block") : "Pass",
+        message: issue || "Passed",
+      });
+    }
+    const {
+      sku,
+      name,
+      mpn,
+      spec,
+      vehicle,
+      fits,
+      variants,
+      selection,
+      stock,
+      updated,
+      price,
+      core,
+      offer,
+      checkout,
+    } = p;
+    check(
+      "Identity",
+      ![sku, name, mpn, spec].every(filled)
+        ? "Supply SKU, name, part number and specification."
+        : counts.get(sku.trim()) > 1
+          ? "Resolve the duplicate SKU."
+          : "",
+    );
+    const noChoice = (x) => x == null || x === "";
+    const any = fits === "universal";
+    check(
+      "Fitment",
+      any
+        ? ""
+        : !list(fits)
+          ? "Supply verified applications or declare universal fit."
+          : noChoice(vehicle)
+            ? "Ask for the exact vehicle and engine."
+            : !fits.includes(vehicle)
+              ? "Selected vehicle is outside the approved applications."
+              : "",
+      !any && list(fits) && noChoice(vehicle),
+    );
+    const age =
+      (Date.parse(input.asOf) -
+        (instant(updated) ? Date.parse(updated) : NaN)) /
+      60000;
+    check(
+      "Inventory",
+      !oneUnit(p)
+        ? "This demo supports one unit per order. Set quantity to 1 or omit it."
+        : !Number.isSafeInteger(stock) || stock < 1
+          ? "Confirm at least one sellable unit."
+          : !(age >= 0 && age <= 15)
+            ? "Refresh inventory. Snapshot must be 0–15 minutes old."
+            : "",
+    );
+    const validMoney =
+      cents(price) && price > 0 && cents(core) && cents(price + core);
+    check(
+      "Pricing",
+      validMoney
+        ? ""
+        : "Provide a positive USD price and a nonnegative required deposit in whole cents.",
+    );
+    check(
+      "Variant",
+      variants === null
+        ? noChoice(selection)
+          ? ""
+          : "Remove the buyer selection. This product has no variants."
+        : !list(variants)
+          ? "Define the available choices or set variants to null."
+          : noChoice(selection)
+            ? "Ask the buyer to choose a variant."
+            : !variants.includes(selection)
+              ? "Select a listed variant."
+              : "",
+      list(variants) && noChoice(selection),
+    );
+    check(
+      "Offer",
+      object(offer) &&
+        filled(sku) &&
+        offer.sku === sku &&
+        offer.currency === "USD" &&
+        cents(price) &&
+        offer.price === price &&
+        typeof offer.available === "boolean" &&
+        Number.isSafeInteger(stock) &&
+        stock >= 0 &&
+        offer.available === stock > 0
+        ? ""
+        : "Align the machine-readable offer with SKU, USD base price and stock.",
+    );
+
+    let cartIssue = "",
+      pendingChoice = false;
+    if (
+      !validMoney ||
+      !object(checkout) ||
+      checkout.sku !== sku ||
+      !filled(sku) ||
+      checkout.currency !== "USD"
+    )
+      cartIssue = "Verify the checkout SKU, USD currency and catalog amounts.";
+    else if (!oneUnit(checkout))
+      cartIssue =
+        "Checkout must quote exactly one unit. Set quantity to 1 or omit it.";
+    else if (variants === null && !noChoice(checkout.selection))
+      cartIssue = "Remove the cart selection. This product has no variants.";
+    else if (checkout.total !== price + core || checkout.core !== core)
+      cartIssue =
+        "Expected $" +
+        ((price + core) / 100).toFixed(2) +
+        " including a $" +
+        (core / 100).toFixed(2) +
+        " deposit. Check both cart amounts.";
+    else if (core > 0 && checkout.locked !== true)
+      cartIssue = "Prevent removal of the required deposit.";
+    else if (
+      variants !== null &&
+      (!filled(selection) || checkout.selection !== selection)
+    ) {
+      pendingChoice =
+        list(variants) && noChoice(selection) && noChoice(checkout.selection);
+      cartIssue = pendingChoice
+        ? "Confirm the variant before quoting checkout."
+        : "Match the cart to the selected variant.";
+    }
+    check("Checkout", cartIssue, pendingChoice);
+    const passed = checks.filter((c) => c.status === "Pass").length;
+    const decision = checks.some((c) => c.status === "Block")
+      ? "Block"
+      : passed === checks.length
+        ? "Ready"
+        : "Ask";
+    return {
+      sku: filled(sku) ? sku : "Row " + (i + 1),
+      name: filled(name) ? name : "Unnamed item",
+      decision,
+      passed,
+      checks,
+    };
+  });
+  const passed = items.reduce((sum, x) => sum + x.passed, 0),
+    total = items.length * 7;
+  return {
+    asOf: input.asOf,
+    passed,
+    total,
+    score: Math.floor((100 * passed) / total),
+    items,
+  };
+}
+
+const sample={"asOf":"2027-01-05T12:00:00Z","items":[{"sku":"DEMO-101","name":"Reman turbo with actuator","mpn":"FX-201","spec":"6.7 L diesel","vehicle":"2024 Ridge 3.0D","fits":["2024 Ridge 6.7D"],"variants":null,"selection":null,"stock":4,"updated":"2027-01-05T11:57:00Z","price":411400,"core":50000,"offer":{"sku":"DEMO-101","currency":"USD","price":411400,"available":true},"checkout":{"sku":"DEMO-101","currency":"USD","total":411400,"core":0,"locked":false}},{"sku":"DEMO-102","name":"Tow mirror","mpn":"FX-202","spec":"Heated glass","vehicle":"2024 Ridge 6.7D","fits":["2024 Ridge 6.7D"],"variants":["Left","Right"],"selection":null,"stock":4,"updated":"2027-01-05T11:57:00Z","price":17995,"core":0,"offer":{"sku":"DEMO-102","currency":"USD","price":17995,"available":true},"checkout":{"sku":"DEMO-102","currency":"USD","total":17995,"core":0,"locked":false}},{"sku":"DEMO-103","name":"Fuel filter","mpn":"FX-203","spec":"5 micron","vehicle":"2024 Ridge 6.7D","fits":["2024 Ridge 6.7D"],"variants":null,"selection":null,"stock":4,"updated":"2027-01-05T11:10:00Z","price":1699,"core":0,"offer":{"sku":"DEMO-103","currency":"USD","price":1699,"available":true},"checkout":{"sku":"DEMO-103","currency":"USD","total":1699,"core":0,"locked":false}},{"sku":"DEMO-104","name":"Starter motor","mpn":"FX-204","spec":"12 V","vehicle":"2024 Ridge 6.7D","fits":["2024 Ridge 6.7D"],"variants":null,"selection":null,"stock":4,"updated":"2027-01-05T11:57:00Z","price":29900,"core":0,"offer":{"sku":"DEMO-104","currency":"USD","price":29900,"available":true},"checkout":{"sku":"DEMO-104","currency":"USD","total":30000,"core":0,"locked":false}},{"sku":"DEMO-105","name":"Brake rotor","mpn":"FX-205","spec":"320 mm","vehicle":"2024 Ridge 6.7D","fits":["2024 Ridge 6.7D"],"variants":null,"selection":null,"stock":4,"updated":"2027-01-05T11:57:00Z","price":9425,"core":0,"offer":{"sku":"DEMO-105","currency":"USD","price":9925,"available":true},"checkout":{"sku":"DEMO-105","currency":"USD","total":9425,"core":0,"locked":false}},{"sku":"DEMO-106","name":"Shop towel pack","mpn":"FX-206","spec":"12 count","vehicle":"2024 Ridge 6.7D","fits":"universal","variants":null,"selection":null,"stock":4,"updated":"2027-01-05T11:57:00Z","price":449,"core":0,"offer":{"sku":"DEMO-106","currency":"USD","price":449,"available":true},"checkout":{"sku":"DEMO-106","currency":"USD","total":449,"core":0,"locked":false}}]};
+const $ = (id) => document.getElementById(id);
+const safe = (x) =>
+  (typeof x === "object" ? JSON.stringify(x) : String(x))
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+const usd = (x) =>
+  cents(x)
+    ? (x / 100).toLocaleString("en-US", { style: "currency", currency: "USD" })
+    : "Unknown";
+const badge = (status) =>
+  '<span class="pill ' + status + '">' + status + "</span>";
+let data = structuredClone(sample),
+  report,
+  index = 0,
+  demo = true;
+function render() {
+  report = validate(data);
+  const { items, score, passed, total } = report;
+  $("subtitle").textContent =
+    (demo ? "Fictional demo" : "Custom snapshot") +
+    " · " +
+    items.length +
+    (items.length === 1 ? " order · " : " orders · ") +
+    data.asOf.replace("T", " ").replace("Z", " UTC");
+  $("cards").innerHTML =
+    '<div class="card"><small>CHECKS PASSED</small><strong>' +
+    score +
+    "%</strong><p>" +
+    passed +
+    " of " +
+    total +
+    ' checks</p><div class="meter"><div style="width:' +
+    score +
+    '%"></div></div></div>' +
+    ["Block", "Ask", "Ready"]
+      .map(
+        (d, i) =>
+          '<div class="card">' +
+          badge(d) +
+          "<strong>" +
+          items.filter((x) => x.decision === d).length +
+          "</strong><p>" +
+          ["Fix a conflict", "Get buyer input", "All checks passed"][i] +
+          "</p></div>",
+      )
+      .join("");
+  const visible = items
+    .map((x, i) => i)
+    .filter(
+      (i) => !$("filter").value || items[i].decision === $("filter").value,
+    );
+  if (!visible.includes(index)) index = visible[0];
+  $("rows").innerHTML =
+    visible
+      .map((i) => {
+        const x = items[i];
+        return (
+          '<button class="row" aria-pressed="' +
+          (index === i) +
+          '" data-index="' +
+          i +
+          '"><span>' +
+          safe(x.name) +
+          "<small>" +
+          safe(x.sku) +
+          " · " +
+          usd(data.items[i].price) +
+          "</small></span><small>" +
+          x.passed +
+          "/7</small>" +
+          badge(x.decision) +
+          "</button>"
+        );
+      })
+      .join("") || '<p class="head">No orders match this filter.</p>';
+  const panel = $("detail");
+  if (index === undefined) {
+    panel.textContent = "Select another filter to see the checks.";
+    return;
+  }
+  const x = items[index],
+    p = data.items[index];
+  panel.innerHTML =
+    '<div class="bar"><small>' +
+    safe(x.sku) +
+    "</small>" +
+    badge(x.decision) +
+    "</div><h2>" +
+    safe(x.name) +
+    '</h2><div class="facts"><div>Buyer vehicle · ' +
+    safe(p.vehicle ?? "Unspecified") +
+    "</div><div>Fits · " +
+    safe(
+      Array.isArray(p.fits)
+        ? p.fits.map((v) => (typeof v === "string" ? v : "?")).join(", ")
+        : p.fits,
+    ) +
+    "</div><div>Base " +
+    usd(p.price) +
+    " + deposit " +
+    usd(p.core) +
+    " · Cart " +
+    usd(p.checkout?.total) +
+    "</div></div>" +
+    x.checks
+      .map(
+        (c) =>
+          '<div class="line"><strong>' +
+          c.area +
+          "</strong>" +
+          badge(c.status) +
+          (c.status === "Pass" ? "" : "<p>" + c.message + "</p>") +
+          "</div>",
+      )
+      .join("") +
+    (demo && index === 0 && x.decision === "Block"
+      ? '<button class="primary" id="fix">Try a matching order + deposit</button>'
+      : "") +
+    "<details><summary>Inspect order JSON</summary><pre>" +
+    safe(JSON.stringify(p, null, 2)) +
+    "</pre></details>";
+  if ($("fix"))
+    $("fix").onclick = () => {
+      p.vehicle = p.fits[0];
+      Object.assign(p.checkout, {
+        total: p.price + p.core,
+        core: p.core,
+        locked: true,
+      });
+      $("filter").value = "";
+      render();
+      panel.focus();
+    };
+}
+$("rows").onclick = (e) => {
+  const row = e.target.closest("button");
+  if (!row) return;
+  index = Number(row.dataset.index);
+  render();
+  $("detail").focus({ preventScroll: true });
+  if (matchMedia("(max-width:850px)").matches) $("detail").scrollIntoView();
+};
+$("filter").onchange = render;
+$("reset").onclick = () => {
+  demo = true;
+  data = structuredClone(sample);
+  index = 0;
+  $("filter").value = "";
+  render();
+};
+$("edit").onclick = () => {
+  $("source").value = JSON.stringify(data, null, 2);
+  $("error").textContent = "";
+  window.frameElement?.scrollIntoView({ block: "start" });
+  $("editor").showModal();
+};
+$("cancel").onclick = () => $("editor").close();
+$("apply").onclick = () => {
+  try {
+    const next = JSON.parse($("source").value);
+    validate(next);
+    data = next;
+    demo = false;
+    index = 0;
+    $("filter").value = "";
+    render();
+    $("editor").close();
+  } catch (e) {
+    $("error").textContent = e.message;
+  }
+};
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
+  );
+  a.download = "commerce-report.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+render();
+
+  </script>
+</html>
