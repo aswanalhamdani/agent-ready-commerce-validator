@@ -2,6 +2,8 @@
 
 Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
+[![DOI 10.5281/zenodo.25810269](https://zenodo.org/badge/DOI/10.5281/zenodo.25810269.svg)](https://doi.org/10.5281/zenodo.25810269)
+
 Would you let a shopping assistant order a $4,114 turbo? This local JavaScript demo checks the buyer's request against catalog, stock, offer and checkout data. It explains why an order should stop, which question to ask, or whether all seven checks passed.
 
 ![Dashboard with the wrong engine and missing deposit](dashboard.png)
